@@ -1,34 +1,34 @@
 # STL Viewer
 
-Ein deutschsprachiger 3D-Viewer für binäre und ASCII-STL-Dateien. Die gesamte Anwendung steckt in einer HTML-Datei und funktioniert offline. Modelle bleiben auf deinem Gerät.
+Open binary and ASCII STL files in your browser. The entire viewer fits in one HTML file, works offline, and keeps your models on your device.
 
-## Schnellstart
+## Quick start
 
-1. Öffne [stl_viewer.html](./stl_viewer.html) auf GitHub und lade die Datei über **Download raw file** herunter.
-2. Öffne die gespeicherte Datei per Doppelklick in einem aktuellen Browser mit WebGL 2.
-3. Ziehe eine STL-Datei in das Fenster oder klicke auf **Öffnen**.
+1. Open [stl_viewer.html](./stl_viewer.html) on GitHub and click **Download raw file**.
+2. Double-click the downloaded file to open it in a modern browser with WebGL 2 support.
+3. Drop an STL file into the window or click **Open** to select one.
 
-Du brauchst weder einen lokalen Server noch zusätzliche Pakete.
+No installation, local server, or additional packages are required.
 
-## Bedienung
+## Controls
 
-| Aktion | Steuerung |
+| Action | Control |
 | --- | --- |
-| Drehen | Mit gedrückter linker Maustaste ziehen |
-| Verschieben | Mit gedrückter rechter Maustaste ziehen |
-| Zoomen | Mausrad drehen |
-| Isometrische Ansicht wiederherstellen | **Zurücksetzen** anklicken |
+| Rotate | Drag with the left mouse button |
+| Pan | Drag with the right mouse button |
+| Zoom | Scroll the mouse wheel |
+| Restore the isometric view | Click **Reset** |
 
-Für eine Draufsicht ohne perspektivische Verzerrung wähle **Oben** und **Orthografisch**. Insgesamt stehen sieben feste Ansichten zur Verfügung.
+Choose from seven preset views. For a top-down view without perspective distortion, select **Top** and **Orthographic**.
 
-In der Seitenleiste kannst du Farbe und Schattierung ändern sowie Drahtgitter, Bodengitter, Achsen und Bounding Box einblenden. Auf kleinen Bildschirmen öffnest du die Seitenleiste über **Details**.
+Use the sidebar to change the model color, switch between flat and smooth shading, or toggle the wireframe, ground grid, bounding box, and coordinate axes. On smaller screens, click **Details** to open the sidebar.
 
-## Messwerte
+## Measurements
 
-Der Viewer zeigt Dreiecksanzahl, Abmessungen, Oberfläche und Volumen an. STL speichert keine Maßeinheit. Der Viewer interpretiert die Koordinaten als Millimeter.
+The viewer reports the triangle count, dimensions, surface area, and volume. STL files do not specify units, so the viewer treats coordinates as millimeters.
 
-Bei offenen Netzen zeigt der Viewer für das Volumen **Nicht bestimmbar** an. Selbstüberschneidungen oder überlappende Körper können auch bei geschlossenen Netzen zu falschen Werten führen.
+For open meshes, the viewer displays **Unavailable** for volume. Self-intersections and overlapping solids can produce inaccurate volumes even for closed meshes.
 
-## Lizenz
+## License
 
-Der STL Viewer steht unter der [MIT-Lizenz](./LICENSE). Die HTML-Datei enthält [Three.js](https://threejs.org/) einschließlich OrbitControls und den zugehörigen MIT-Lizenzhinweis.
+STL Viewer is available under the [MIT License](./LICENSE). The HTML file includes [Three.js](https://threejs.org/), OrbitControls, and their MIT license notice.

@@ -1,4 +1,4 @@
-<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>STL Viewer</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>STL Viewer</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#16191f;color:#e4e9ef;font:14px 'Segoe UI',sans-serif;display:grid;grid-template:58px 1fr / 1fr 294px;height:100dvh;--line:#313641;--accent:#69ddc4}
 header,section,label,.row,footer{display:flex;align-items:center;gap:9px}
@@ -25,29 +25,29 @@ input{cursor:pointer;accent-color:var(--accent)}input[type=checkbox]{width:17px;
 @media(max-width:560px){body{grid-template-rows:92px 1fr}header{flex-wrap:wrap;justify-content:center;align-content:center}aside{top:92px}#home{margin-left:0}footer{font-size:10px}}
 @media(max-height:760px){section{padding:13px 0;gap:8px}.row+.row{margin-top:7px}}</style>
 <header><strong><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 22 7.5V17L12 22 2 17V7.5ZM2 7.5 12 13 22 7.5M12 13V22M7 5 17 10"/></svg> STL Viewer</strong>
-<button class=primary id=open title="Lokale STL-Datei auswählen">＋ Öffnen</button><input id=file type=file accept=".stl" hidden>
-<button id=home title="Isometrische Ansicht wiederherstellen">↺ Zurücksetzen</button>
-<select id=view title="Ansichtsrichtung"><option>Isometrisch</option><option>Vorne</option><option>Hinten</option><option>Links</option><option>Rechts</option><option>Oben</option><option>Unten</option><option disabled>Frei</option></select>
-<select id=projection title="Kameraprojektion"><option>Perspektive</option><option>Orthografisch</option></select><button id=panel title="Modellinformationen und Einstellungen">Details</button></header>
+<button class=primary id=open title="Select a local STL file">＋ Open</button><input id=file type=file accept=".stl" hidden>
+<button id=home title="Restore isometric view">↺ Reset</button>
+<select id=view title="View direction"><option>Isometric</option><option>Front</option><option>Back</option><option>Left</option><option>Right</option><option>Top</option><option>Bottom</option><option disabled>Free</option></select>
+<select id=projection title="Camera projection"><option>Perspective</option><option>Orthographic</option></select><button id=panel title="Model information and settings">Details</button></header>
 <main><canvas id=scene></canvas><canvas id=axes width=200 height=200 style="width:100px;height:100px"></canvas>
-<div id=empty><h1>STL-Datei hier ablegen</h1><p>Binär oder ASCII · Verarbeitung nur lokal</p><button class=primary id=choose>Datei auswählen</button></div>
+<div id=empty><h1>Drop an STL file here</h1><p>Binary or ASCII · Processed locally</p><button class=primary id=choose>Choose file</button></div>
 <div id=notice role=alert hidden></div>
-<footer>Links ziehen · Drehen　 Rechts ziehen · Verschieben　 Mausrad · Zoom</footer></main>
-<aside><section><h2>Modell</h2><b id=name>Keine Datei geladen</b><div id=meta></div></section>
-<section><h2>Geometrie</h2><div id=stats></div><small>Einheit mm angenommen · STL ist einheitenlos</small></section>
-<section><h2>Darstellung</h2>
-<label>Schattierung<select id=shade><option>Facettiert</option><option>Glatt</option></select></label>
-<label>Modellfarbe<input type=color id=color value="#78b8e9"></label>
-<label>Drahtgitter<input type=checkbox id=wire></label>
-<label>Bodengitter<input type=checkbox id=grid checked></label>
+<footer>Left-drag to rotate · Right-drag to pan · Scroll to zoom</footer></main>
+<aside><section><h2>Model</h2><b id=name>No file loaded</b><div id=meta></div></section>
+<section><h2>Geometry</h2><div id=stats></div><small>STL files are unitless. Measurements assume millimeters.</small></section>
+<section><h2>Display</h2>
+<label>Shading<select id=shade><option>Flat</option><option>Smooth</option></select></label>
+<label>Model color<input type=color id=color value="#78b8e9"></label>
+<label>Wireframe<input type=checkbox id=wire></label>
+<label>Ground grid<input type=checkbox id=grid checked></label>
 <label>Bounding Box<input type=checkbox id=box></label>
-<label>Koordinatenachsen<input type=checkbox id=axis checked></label></section></aside>
+<label>Coordinate axes<input type=checkbox id=axis checked></label></section></aside>
 <style>.row+.row{margin-top:10px}</style>
 <script type=text/plain id=worker>onmessage=({data})=>{
  try{
  const view=new DataView(data), count=data.byteLength>=84?view.getUint32(80,true):0
  const binary=84+50*count===data.byteLength
- const invalid=()=>{throw Error("Ungültige oder unvollständige STL-Datei.")}
+ const invalid=()=>{throw Error("Invalid or incomplete STL file.")}
  let raw
  if(binary){
    raw=new Float32Array(count*9)
@@ -137,7 +137,7 @@ THE SOFTWARE.
 <script type=module>import * as T from 'three'
 import {OrbitControls} from 'orbit'
 const $=id=>document.getElementById(id), main=document.querySelector('main')
-const fmt=n=>n.toLocaleString('de-DE',{maximumFractionDigits:3})
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:3})
 function rows(id,labels,values=[]){
  $(id).replaceChildren(...labels.map((label,i)=>{
    const el=document.createElement('div'),b=document.createElement('b')
@@ -145,15 +145,15 @@ function rows(id,labels,values=[]){
  }))
 }
 function info(file,data,d){
- rows('meta',['Dateigröße','Format','Dreiecke'],file?[fmt(file.size/1024)+' KiB',data.binary?'Binär':'ASCII',fmt(data.index.length/3)]:[])
- rows('stats',['X · Länge','Y · Breite','Z · Höhe','Oberfläche','Volumen'],file?[...d.toArray().map(x=>fmt(x)+' mm'),fmt(data.area)+' mm²',data.volume?fmt(data.volume)+' mm³':'Nicht bestimmbar']:[])
+ rows('meta',['File size','Format','Triangles'],file?[fmt(file.size/1024)+' KiB',data.binary?'Binary':'ASCII',fmt(data.index.length/3)]:[])
+ rows('stats',['X · Length','Y · Width','Z · Height','Surface area','Volume'],file?[...d.toArray().map(x=>fmt(x)+' mm'),fmt(data.area)+' mm²',data.volume?fmt(data.volume)+' mm³':'Unavailable']:[])
 }
 info()
 function notice(s=''){$('notice').hidden=!s;$('notice').textContent=s}
 const gl=$('scene').getContext('webgl2',{antialias:true,alpha:true})
 if(!gl){
  $('empty').hidden=true
- notice('WebGL 2 ist nicht verfügbar. Bitte Grafikbeschleunigung in Chrome aktivieren und den Browser neu starten.')
+ notice('WebGL 2 is unavailable. Enable graphics acceleration in your browser and restart it.')
  document.querySelectorAll('button,input,select').forEach(e=>e.disabled=true)
 }else start()
 function start(){
@@ -242,18 +242,18 @@ function start(){
    if(!file)return
    const id=++serial
    worker?.terminate()
-   notice('Modell wird geprüft …')
+   notice('Checking model…')
    try{
-     if(!/\.stl$/i.test(file.name))throw Error('Bitte eine Datei mit der Endung .stl wählen.')
+     if(!/\.stl$/i.test(file.name))throw Error('Please select a file with the .stl extension.')
      const bytes=await file.arrayBuffer()
      if(id!==serial)return
      worker=new Worker(url)
-     worker.onerror=()=>notice('Dateiverarbeitung fehlgeschlagen.')
+     worker.onerror=()=>notice('Could not process the file.')
      worker.onmessage=({data})=>{
        if(id!==serial)return
        worker.terminate()
        if(data.error)return notice(data.error)
-       try{show(file,data)}catch{notice('Modell konnte nicht dargestellt werden.')}
+       try{show(file,data)}catch{notice('Could not display the model.')}
      }
      worker.postMessage(bytes,[bytes])
    }catch(e){if(id===serial)notice(e.message)}
